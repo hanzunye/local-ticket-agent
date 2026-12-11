@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+logs/
+# Berichte: nur die echten Läufe aus M3 und der Vergleich sind eingecheckt (keine Mock- oder Alt-Läufe)
+reports/*
+!reports/testbericht.*
+!reports/testbericht_local_qwen2.5-3b.*
+!reports/testbericht_local_qwen2.5-7b.*
+!reports/testbericht_openrouter_openai-gpt-oss-20b.*
+!reports/vergleich.*
+.pytest_cache/
+.env
+.venv/

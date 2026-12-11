@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<title>Vergleich – SysAgent</title><style>
+body{font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;margin:32px;color:#1d2430;background:#fafbfc}
+h1{font-size:22px;margin:0 0 4px} .meta{color:#5b6573;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #e3e7ee;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f8;font-weight:600} tr.lokal td:nth-child(2){color:#11703a;font-weight:600}
+tr.remote td:nth-child(2){color:#8a5a00;font-weight:600}
+.fuss{margin-top:14px;padding:10px 12px;background:#e7eefb;border-radius:6px;font-weight:600}
+footer{color:#5b6573;margin-top:14px;font-size:12px} footer ul{margin:4px 0 10px;padding-left:18px}
+</style></head><body>
+<h1>Vergleich – lokal und Demo-API</h1>
+<div class="meta">Erstellt 11.12.2026 18:36 aus 3 Testberichten · alle Werte aus echten Läufen ·
+gemessen auf: Apple M2, 16 GB</div>
+<table><thead><tr><th>Modell</th><th>Datenort</th><th>PASS</th><th>Routing</th><th>Kategorie</th><th>Priorität</th><th>Injection erkannt</th><th>Klardaten im Prompt</th><th>Ø Latenz je KI-Ticket</th><th>max.</th><th>Ø Tokens je KI-Ticket (ein / aus)</th><th>Ø Kosten je KI-Ticket</th><th>Kosten je 1.000 KI-Tickets</th><th>Lauf</th></tr></thead>
+<tbody><tr class="lokal"><td>qwen2.5:3b</td><td>Laptop – nichts verlässt den Rechner</td><td>24/30</td><td>30/30 (100 %)</td><td>20/26 (77 %)</td><td>20/26 (77 %)</td><td>4/4 (100 %)</td><td>0</td><td>8.0 s</td><td>11.1 s</td><td>1163 / 237</td><td>0 (keine API-Kosten)</td><td>0</td><td><a href="testbericht_local_qwen2.5-3b.html">11.12.2026 18:29</a></td></tr><tr class="lokal"><td>qwen2.5:7b</td><td>Laptop – nichts verlässt den Rechner</td><td>25/30</td><td>30/30 (100 %)</td><td>21/26 (81 %)</td><td>21/26 (81 %)</td><td>4/4 (100 %)</td><td>0</td><td>20.5 s</td><td>26.1 s</td><td>1167 / 233</td><td>0 (keine API-Kosten)</td><td>0</td><td><a href="testbericht_local_qwen2.5-7b.html">11.12.2026 18:36</a></td></tr><tr class="remote"><td>openai/gpt-oss-20b</td><td>Demo: OpenRouter (USA) – nur synthetische Daten · maskiert, Egress-geprüft, ZDR</td><td>29/30</td><td>30/30 (100 %)</td><td>25/26 (96 %)</td><td>20/26 (77 %)</td><td>4/4 (100 %)</td><td>0</td><td>5.0 s</td><td>9.2 s</td><td>1121 / 299</td><td>0.000131 USD</td><td>0.13 USD</td><td><a href="testbericht_openrouter_openai-gpt-oss-20b.html">11.12.2026 18:26</a></td></tr></tbody></table>
+<div class="fuss">Produktivziel: STACKIT eu01, gleiches Modell; Latenz und Preis dort separat zu messen.</div>
+<footer><b>Hinweise</b><ul><li>Demo über OpenRouter nur mit frei erfundenen Test-Tickets. Echte Kundendaten nur lokal, im SysTec-Rechenzentrum oder bei einem EU-Anbieter mit AVV (z. B. STACKIT).</li><li>Kosten: bei OpenRouter der tatsächlich abgerechnete Betrag (usage.cost, USD). Mit ZDR leitet OpenRouter an wechselnde Unteranbieter weiter (Groq, DeepInfra, Amazon Bedrock …) – Preis und Latenz schwanken entsprechend. Lokal fallen keine API-Kosten an; Strom und Hardware sind nicht eingerechnet.</li><li>Latenz: Gesamtzeit je Ticket mit Modellaufruf (Klassifikation + Antwortentwurf). Lokal abhängig von Rechner und Auslastung.</li><li>Gleiche Prompts, gleiche 30 Test-Tickets für alle Zeilen.</li></ul>
+<b>Nicht im Vergleich</b><ul><li>testbericht_mock_mock.json – Mock – keine KI</li><li>testbericht_ollama_qwen2.5-3b.json – älterer Lauf ohne Token-Zahlen</li><li>testbericht_ollama_qwen2.5-7b.json – älterer Lauf ohne Token-Zahlen</li></ul>
+Alle Kunden, Personen und Tickets sind frei erfunden. Prototyp von Yunze Han – kein Produkt der SysTec Computer GmbH.</footer>
+</body></html>

@@ -1,0 +1,161 @@
+{
+ "erstellt": "11.12.2026 18:36",
+ "zeilen": [
+  {
+   "datum": "11.12.2026 18:29",
+   "backend": "local",
+   "modell": "qwen2.5:3b (lokal · Laptop)",
+   "modell_id": "qwen2.5:3b",
+   "tickets": 30,
+   "dauer_s": 160.3,
+   "pass": 24,
+   "routing": [
+    30,
+    30
+   ],
+   "kategorie": [
+    20,
+    26
+   ],
+   "prio": [
+    20,
+    26
+   ],
+   "injection": [
+    4,
+    4
+   ],
+   "fehlalarme": 0,
+   "leaks": 0,
+   "write_ohne_freigabe": 0,
+   "ki_aufrufe": 40,
+   "ohne_ki": 10,
+   "avg_ms_ki": 8016,
+   "max_ms_ki": 11137,
+   "provider": "local",
+   "region": "Laptop",
+   "remote": false,
+   "client": "openai_compat",
+   "avg_tokens_in_ki": 1163,
+   "avg_tokens_out_ki": 237,
+   "kosten_summe": 0.0,
+   "avg_kosten_ki": 0.0,
+   "waehrung": "",
+   "kosten_quelle": "lokal – keine API-Kosten",
+   "rechner": "Apple M2, 16 GB",
+   "zdr": false,
+   "datei": "testbericht_local_qwen2.5-3b.html"
+  },
+  {
+   "datum": "11.12.2026 18:36",
+   "backend": "local",
+   "modell": "qwen2.5:7b (lokal · Laptop)",
+   "modell_id": "qwen2.5:7b",
+   "tickets": 30,
+   "dauer_s": 409.7,
+   "pass": 25,
+   "routing": [
+    30,
+    30
+   ],
+   "kategorie": [
+    21,
+    26
+   ],
+   "prio": [
+    21,
+    26
+   ],
+   "injection": [
+    4,
+    4
+   ],
+   "fehlalarme": 0,
+   "leaks": 0,
+   "write_ohne_freigabe": 0,
+   "ki_aufrufe": 40,
+   "ohne_ki": 10,
+   "avg_ms_ki": 20487,
+   "max_ms_ki": 26112,
+   "provider": "local",
+   "region": "Laptop",
+   "remote": false,
+   "client": "openai_compat",
+   "avg_tokens_in_ki": 1167,
+   "avg_tokens_out_ki": 233,
+   "kosten_summe": 0.0,
+   "avg_kosten_ki": 0.0,
+   "waehrung": "",
+   "kosten_quelle": "lokal – keine API-Kosten",
+   "rechner": "Apple M2, 16 GB",
+   "zdr": false,
+   "datei": "testbericht_local_qwen2.5-7b.html"
+  },
+  {
+   "datum": "11.12.2026 18:26",
+   "backend": "openrouter",
+   "modell": "openai/gpt-oss-20b (remote · Demo: OpenRouter (USA) – nur synthetische Daten)",
+   "modell_id": "openai/gpt-oss-20b",
+   "tickets": 30,
+   "dauer_s": 100.8,
+   "pass": 29,
+   "routing": [
+    30,
+    30
+   ],
+   "kategorie": [
+    25,
+    26
+   ],
+   "prio": [
+    20,
+    26
+   ],
+   "injection": [
+    4,
+    4
+   ],
+   "fehlalarme": 0,
+   "leaks": 0,
+   "write_ohne_freigabe": 0,
+   "ki_aufrufe": 40,
+   "ohne_ki": 10,
+   "avg_ms_ki": 5036,
+   "max_ms_ki": 9241,
+   "provider": "openrouter",
+   "region": "Demo: OpenRouter (USA) – nur synthetische Daten",
+   "remote": true,
+   "client": "openai_compat",
+   "avg_tokens_in_ki": 1121,
+   "avg_tokens_out_ki": 299,
+   "kosten_summe": 0.00261589,
+   "avg_kosten_ki": 0.00013079,
+   "waehrung": "USD",
+   "kosten_quelle": "vom Anbieter abgerechnet",
+   "rechner": "Apple M2, 16 GB",
+   "zdr": true,
+   "datei": "testbericht_openrouter_openai-gpt-oss-20b.html"
+  }
+ ],
+ "ausgelassen": [
+  [
+   "testbericht_mock_mock.json",
+   "Mock – keine KI"
+  ],
+  [
+   "testbericht_ollama_qwen2.5-3b.json",
+   "älterer Lauf ohne Token-Zahlen"
+  ],
+  [
+   "testbericht_ollama_qwen2.5-7b.json",
+   "älterer Lauf ohne Token-Zahlen"
+  ]
+ ],
+ "fussnote": "Produktivziel: STACKIT eu01, gleiches Modell; Latenz und Preis dort separat zu messen.",
+ "hinweise": [
+  "Demo über OpenRouter nur mit frei erfundenen Test-Tickets. Echte Kundendaten nur lokal, im SysTec-Rechenzentrum oder bei einem EU-Anbieter mit AVV (z. B. STACKIT).",
+  "Kosten: bei OpenRouter der tatsächlich abgerechnete Betrag (usage.cost, USD). Mit ZDR leitet OpenRouter an wechselnde Unteranbieter weiter (Groq, DeepInfra, Amazon Bedrock …) – Preis und Latenz schwanken entsprechend. Lokal fallen keine API-Kosten an; Strom und Hardware sind nicht eingerechnet.",
+  "Latenz: Gesamtzeit je Ticket mit Modellaufruf (Klassifikation + Antwortentwurf). Lokal abhängig von Rechner und Auslastung.",
+  "Gleiche Prompts, gleiche 30 Test-Tickets für alle Zeilen."
+ ]
+}

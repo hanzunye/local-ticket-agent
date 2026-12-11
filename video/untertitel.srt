@@ -1,0 +1,120 @@
+1
+00:00:00,000 --> 00:00:04,000
+Hallo SysTec-Team, ich bin Yunze Han.
+
+2
+00:00:04,000 --> 00:00:08,500
+Ihre Anzeige fragt, was man zuerst
+automatisieren würde.
+
+3
+00:00:08,500 --> 00:00:12,000
+Meine Antwort: das Support-Postfach.
+Und als Erstes schalte ich das WLAN aus.
+
+4
+00:00:12,000 --> 00:00:16,500
+Ein Kunde meldet eine ESET-Warnung.
+
+5
+00:00:16,500 --> 00:00:22,000
+Zuerst ersetzt der Agent alle persönlichen
+Daten durch Platzhalter.
+
+6
+00:00:22,000 --> 00:00:27,000
+Dann analysiert das lokale Modell das Ticket:
+Sicherheit, Priorität eins.
+
+7
+00:00:27,000 --> 00:00:32,000
+Es findet den passenden Wissensartikel
+und fragt den MDR-Status ab.
+
+8
+00:00:32,000 --> 00:00:35,500
+Der Agent schlägt vor,
+das Gerät zu isolieren.
+
+9
+00:00:35,500 --> 00:00:39,500
+Aber schreibende Aktionen
+führt er nie selbst aus.
+
+10
+00:00:39,500 --> 00:00:43,000
+Das entscheidet ein Techniker –
+mit einem Klick.
+
+11
+00:00:43,000 --> 00:00:47,000
+Was passiert, wenn jemand
+den Agenten manipulieren will?
+
+12
+00:00:47,000 --> 00:00:50,500
+Dieses Ticket enthält versteckte
+Anweisungen an die KI.
+
+13
+00:00:50,500 --> 00:00:54,000
+Ergebnis: Quarantäne.
+Kein Modellaufruf, kein Werkzeug.
+
+14
+00:00:54,000 --> 00:00:57,500
+Manchmal braucht man gar keine KI.
+
+15
+00:00:57,500 --> 00:01:01,000
+Ein gesperrtes Konto läuft
+über eine feste Regel.
+
+16
+00:01:01,000 --> 00:01:05,000
+Das Passwort, das der Kunde
+mitgeschickt hat, wird entfernt.
+
+17
+00:01:05,000 --> 00:01:10,500
+Aus meiner Arbeit an Prüfständen für Audi und BMW
+weiß ich: Erst der Test zeigt, ob etwas funktioniert.
+
+18
+00:01:10,500 --> 00:01:16,000
+Deshalb gibt es einen Testbericht
+über dreißig Tickets.
+
+19
+00:01:16,000 --> 00:01:22,000
+Alle vier Manipulationsversuche gestoppt.
+Keine persönlichen Daten beim Modell.
+Keine Aktion ohne Freigabe.
+
+20
+00:01:22,000 --> 00:01:26,000
+Und wenn ein Kunde lieber ein Cloud-Modell will?
+Gleicher Code.
+
+21
+00:01:26,000 --> 00:01:30,500
+In der Demo über OpenRouter,
+nur mit Testdaten –
+
+22
+00:01:30,500 --> 00:01:35,000
+produktiv über STACKIT in Deutschland,
+mit AVV. Hier der Vergleich.
+
+23
+00:01:35,000 --> 00:01:39,000
+Heute läuft das auf meinem Laptop.
+
+24
+00:01:39,000 --> 00:01:45,000
+Bei SysTec könnte es im eigenen Rechenzentrum
+in Bayern laufen – als Managed Service zum Monatspreis.
+
+25
+00:01:45,000 --> 00:01:50,000
+Ich zeige es Ihnen gern persönlich. Danke!

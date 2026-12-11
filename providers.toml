@@ -1,0 +1,58 @@
+# Modell-Anbieter („Provider-Profile“). Alle sprechen die OpenAI-kompatible Schnittstelle –
+# gewechselt werden nur base_url, model und der Name der Umgebungsvariable mit dem API-Key.
+#
+# api_key_env  = NAME der Umgebungsvariable (aus .env), nie der Key selbst
+# remote       = false nur für Endpunkte auf diesem Rechner (wird beim Start geprüft)
+# price_in/out = Preis je 1 Mio. Tokens in `currency`; leer lassen, wenn unbekannt
+#
+# Remote-Profile laufen nur mit ALLOW_REMOTE=1, nur zu Hosts aus config.ALLOWED_REMOTE_HOSTS, nur über HTTPS
+# und nur nach bestandener Egress-Prüfung (agent/guard.py). Lokal ist der Standard.
+
+[local]
+base_url = "http://127.0.0.1:11434/v1"   # Ollama, OpenAI-kompatibler Endpunkt
+model = "qwen2.5:3b"                     # M0: Live-Demo (< 20 s je Ticket); Bericht mit qwen2.5:7b, siehe PLAN.md §7
+api_key_env = ""                         # Ollama braucht keinen Key
+remote = false
+region = "Laptop"
+price_in = ""
+price_out = ""
+
+[openrouter]                             # nur Demo, nur frei erfundene Test-Tickets
+base_url = "https://openrouter.ai/api/v1"
+model = "openai/gpt-oss-20b"             # gleiches Modell wie bei STACKIT; ID per GET /models geprüft (11.12.2026)
+api_key_env = "OPENROUTER_API_KEY"
+remote = true
+region = "Demo: OpenRouter (USA) – nur synthetische Daten"
+# Listenpreis laut GET https://openrouter.ai/api/v1/models (11.12.2026), in USD.
+# Der tatsächliche Preis hängt vom ZDR-Unteranbieter ab; die echten Kosten liefert OpenRouter je Aufruf in usage.cost.
+price_in = 0.03
+price_out = 0.13
+currency = "USD"
+reasoning_effort = "low"
+max_tokens = 2048
+extra_body = { provider = { data_collection = "deny", zdr = true }, usage = { include = true } }
+
+[stackit]                                # Produktivziel, vorbereitet – Zugang ausstehend (USt-IdNr. nötig)
+base_url = "https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1"
+model = "openai/gpt-oss-20b"             # laut docs.stackit.cloud „Available Shared Models“ (Stand 9.12.2026)
+api_key_env = "STACKIT_API_KEY"
+remote = true
+region = "STACKIT eu01, Deutschland"     # eu01 = Deutschland laut docs.stackit.cloud/platform/regions, siehe docs/DATENSCHUTZ.md
+# Preisliste stackit.com/en/products/data-ai/stackit-ai-model-serving (abgerufen 11.12.2026), „GPT oss 20b“, EU01
+price_in = 0.15
+price_out = 0.25
+currency = "EUR"
+reasoning_effort = "low"
+max_tokens = 2048                        # STACKIT: maximale Generierung 8192 Tokens
+
+[stackit_large]                          # optional: Obergrenze zum Vergleich
+base_url = "https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1"
+model = "openai/gpt-oss-120b"            # laut docs.stackit.cloud; vor Nutzung mit GET /models bestätigen
+api_key_env = "STACKIT_API_KEY"
+remote = true
+region = "STACKIT eu01, Deutschland"
+price_in = 0.45                          # gleiche Preisliste, „GPT oss 120b“, EU01
+price_out = 0.65
+currency = "EUR"
+reasoning_effort = "low"
+max_tokens = 2048
