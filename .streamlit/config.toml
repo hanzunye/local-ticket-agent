@@ -3,3 +3,25 @@ gatherUsageStats = false
 
 [server]
 headless = false
+
+[client]
+# Für Aufnahme und Vorführung: keine Deploy-Schaltfläche, nur das nötigste Menü
+toolbarMode = "minimal"
+
+# Hell im Hauptbereich, dunkle Seitenleiste mit dem Betriebsstatus
+[theme]
+base = "light"
+primaryColor = "#1f4fa8"
+backgroundColor = "#f2f5fa"
+secondaryBackgroundColor = "#e6ebf3"
+textColor = "#14213d"
+borderColor = "#dbe2ec"
+baseRadius = "10px"
+baseFontSize = 15
+
+[theme.sidebar]
+backgroundColor = "#0f1d3d"
+secondaryBackgroundColor = "#1b2b52"
+textColor = "#f4f6fb"
+borderColor = "#2b3b64"
+primaryColor = "#7aa2ff"

@@ -14,6 +14,8 @@ from agent.providers import Profile
 from fake_openai import FakeOpenAI
 from test_compare import bericht
 
+TICKET_LABEL = "Ticket aus dem Support-Postfach"  # wie in app.py
+
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
 
@@ -54,6 +56,10 @@ def metrik(at, label):
     return next(m.value for m in at.metric if m.label == label)
 
 
+def ticketwahl(at):
+    return next(s for s in at.selectbox if s.label == TICKET_LABEL)
+
+
 def test_switch_local_and_mock(fake):
     at = app()
     assert "Lokal – nichts verlässt den Rechner" in texte(at.sidebar.markdown)
@@ -85,8 +91,8 @@ def test_remote_demo_with_fake_server(fake, monkeypatch):
     assert not at.exception
     assert "Demo: OpenRouter – nur synthetische, maskierte Daten" in texte(at.sidebar.markdown)
     assert "Demo-Modus OpenRouter" in texte(at.warning)
-    assert "EIGEN" not in at.radio[0].options  # eigene Tickets nur lokal
-    at.radio[0].set_value("T22").run()
+    assert not any("Eigenes Ticket" in o for o in ticketwahl(at).options)  # eigene Tickets nur lokal
+    ticketwahl(at).select("T22").run()
     knopf(at, "Ticket verarbeiten").click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert metrik(at, "Route") == "KI – Demo-API (OpenRouter)"
@@ -105,7 +111,8 @@ def test_remote_demo_with_fake_server(fake, monkeypatch):
 
 def test_local_ticket_shows_tokens_time_cost(fake):
     at = app()
-    at.radio[0].set_value("T22").run()
+    assert any("Eigenes Ticket" in o for o in ticketwahl(at).options)
+    ticketwahl(at).select("T22").run()
     knopf(at, "Ticket verarbeiten").click().run()
     assert not at.exception
     assert metrik(at, "Route") == "KI – lokales Modell"
@@ -123,3 +130,35 @@ def test_comparison_tab(fake, tmp_path, monkeypatch):
     at = app()
     assert compare.FUSSNOTE in texte(at.info)
     assert any(len(df.value) == 2 for df in at.dataframe)
+
+
+def test_freigabe_karte(fake):
+    """Schreibende Aktion: Karte mit Freigeben; erst der Klick führt sie aus."""
+    at = app()
+    at.sidebar.selectbox[0].select("mock").run()
+    ticketwahl(at).select("T22").run()
+    knopf(at, "Ticket verarbeiten").click().run()
+    assert not at.exception
+    assert "geraet_isolieren(HUB-NB03)" in texte(at.main.markdown)
+    knopf(at, "Freigeben").click().run()
+    assert not at.exception
+    assert not any(b.label == "Freigeben" for b in at.button)
+    assert "per EDR isoliert (simuliert)" in texte(at.main.markdown)
+
+
+def test_eigenes_ticket_wird_als_text_angezeigt(fake):
+    """Ticketinhalte landen in HTML-Bausteinen – sie müssen maskiert sein, sonst könnte ein Ticket die Seite verändern."""
+    at = app()
+    at.sidebar.selectbox[0].select("mock").run()
+    ticketwahl(at).select("EIGEN").run()
+    boese = '<img src=x onerror="alert(1)">'
+    felder = {t.label: t for t in at.text_input}
+    felder["Kunde"].input(f"Testfirma {boese} GmbH").run()
+    felder = {t.label: t for t in at.text_input}
+    felder["Betreff"].input("Drucker geht nicht").run()
+    at.text_area[0].input("Der Drucker im Büro druckt nicht mehr. " + boese).run()
+    knopf(at, "Ticket verarbeiten").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    html = texte(at.main.markdown)
+    assert "Testfirma" in html and "&lt;img" in html
+    assert "<img" not in html

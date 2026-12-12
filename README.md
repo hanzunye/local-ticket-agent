@@ -81,7 +81,7 @@ ALLOW_REMOTE=1 python eval.py --provider openrouter --limit 3   # Demo, nur erfu
 ALLOW_REMOTE=1 streamlit run app.py                             # Oberfläche mit Demo-Anbieter
 ```
 
-In der Oberfläche: Anbieter-Auswahl in der Seitenleiste mit Status (grün „Lokal – nichts verlässt den Rechner“,
+In der Oberfläche (ausgelegt ab 1024 × 640 Pixel, die Seitenleiste lässt sich einklappen): Anbieter-Auswahl in der Seitenleiste mit Status (grün „Lokal – nichts verlässt den Rechner“,
 gelb „Demo: OpenRouter – nur synthetische, maskierte Daten“, grau „Produktiv: STACKIT eu01 / SysTec-RZ –
 Zugang ausstehend“). Im Demo-Modus nur die erfundenen Test-Tickets (kein eigenes Ticket), je Ticket Zeit, Tokens
 und Kosten sowie „An den Anbieter gesendet“ mit den tatsächlich gesendeten, maskierten Prompts.
@@ -111,7 +111,7 @@ nie über OpenRouter.
    Ollama mit `OLLAMA_KEEP_ALIVE=30m ollama serve` starten, damit das Modell im Speicher bleibt
    (sonst wird es nach 5 Minuten entladen; Neuladen gemessen: 2,8 s für 3b, 4,8 s für 7b).
    Andere Programme schließen, besonders Videokonferenz und Bildschirmaufnahme – sie teilen sich die GPU.
-2. WLAN ausschalten. Die Seitenleiste zeigt „Internet: getrennt – alles läuft lokal“.
+2. WLAN ausschalten, „Status aktualisieren“ klicken. Die Seitenleiste zeigt „Internet: getrennt · alles läuft lokal“.
 3. Ticket verarbeiten – der Agent arbeitet weiter.
 
 ## Struktur

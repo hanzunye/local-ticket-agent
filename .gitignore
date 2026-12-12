@@ -11,3 +11,6 @@ reports/*
 .pytest_cache/
 .env
 .venv/
+
+# macOS
+.DS_Store
